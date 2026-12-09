@@ -251,6 +251,8 @@
   "cropImage": "Crop Image",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
+  "shareUnitLabel": "Share unit",
+  "shareUnitFailed": "Cannot share this unit. Try again.",
   "unitCode": "Unit Code",
   "project": "Project",
   "unitType": "Unit Type",

@@ -15,6 +15,7 @@ import '../../deposit/views/deposit_request_form_view.dart';
 import '../../hold/views/hold_request_form_view.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../data/unit_comment_repository.dart';
+import '../data/unit_share_repository.dart';
 import '../data/projects_repository.dart';
 import 'unit_information_card.dart';
 import 'unit_price_card.dart';
@@ -50,6 +51,8 @@ class _UnitDetailViewState extends State<UnitDetailView> {
   final _pendingPhotos = <XFile>[];
   bool _isLoadingComments = true;
   bool _isPostingComment = false;
+  bool _sharing = false;
+  final _shareRepository = UnitShareRepository();
 
   @override
   void initState() {
@@ -122,6 +125,19 @@ class _UnitDetailViewState extends State<UnitDetailView> {
     super.dispose();
   }
 
+  Future<void> _share() async {
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _sharing = true);
+    try {
+      await _shareRepository.shareUnit(_unit.id);
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.shareUnitFailed)));
+    } finally {
+      if (mounted) setState(() => _sharing = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -131,6 +147,18 @@ class _UnitDetailViewState extends State<UnitDetailView> {
       appBar: AppBar(
         title: Text(_unit.code),
         actions: [
+          if (_staff)
+            IconButton(
+              tooltip: l.shareUnitLabel,
+              icon: _sharing
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.share),
+              onPressed: _sharing ? null : _share,
+            ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(

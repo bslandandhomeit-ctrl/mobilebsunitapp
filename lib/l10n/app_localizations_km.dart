@@ -586,6 +586,13 @@ class AppLocalizationsKm extends AppLocalizations {
   String get hidePassword => 'លាក់ពាក្យសម្ងាត់';
 
   @override
+  String get shareUnitLabel => 'ចែករំលែកយូនីត';
+
+  @override
+  String get shareUnitFailed =>
+      'មិនអាចចែករំលែកយូនីតនេះបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
   String get unitCode => 'លេខកូដយូនីត';
 
   @override

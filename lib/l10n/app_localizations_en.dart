@@ -588,6 +588,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hidePassword => 'Hide password';
 
   @override
+  String get shareUnitLabel => 'Share unit';
+
+  @override
+  String get shareUnitFailed => 'Cannot share this unit. Try again.';
+
+  @override
   String get unitCode => 'Unit Code';
 
   @override

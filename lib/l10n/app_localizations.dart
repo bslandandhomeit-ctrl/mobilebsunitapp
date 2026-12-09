@@ -1160,6 +1160,18 @@ abstract class AppLocalizations {
   /// **'Hide password'**
   String get hidePassword;
 
+  /// No description provided for @shareUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share unit'**
+  String get shareUnitLabel;
+
+  /// No description provided for @shareUnitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot share this unit. Try again.'**
+  String get shareUnitFailed;
+
   /// No description provided for @unitCode.
   ///
   /// In en, this message translates to:

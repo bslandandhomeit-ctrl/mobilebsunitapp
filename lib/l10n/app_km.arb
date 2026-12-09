@@ -251,6 +251,8 @@
   "cropImage": "កាត់រូបភាព",
   "showPassword": "បង្ហាញពាក្យសម្ងាត់",
   "hidePassword": "លាក់ពាក្យសម្ងាត់",
+  "shareUnitLabel": "ចែករំលែកយូនីត",
+  "shareUnitFailed": "មិនអាចចែករំលែកយូនីតនេះបានទេ។ សូមព្យាយាមម្តងទៀត។",
   "unitCode": "លេខកូដយូនីត",
   "project": "គម្រោង",
   "unitType": "ប្រភេទយូនីត",
