@@ -593,6 +593,45 @@ class AppLocalizationsKm extends AppLocalizations {
       'មិនអាចចែករំលែកយូនីតនេះបានទេ។ សូមព្យាយាមម្តងទៀត។';
 
   @override
+  String get eLearningTitle => 'ការសិក្សាអេឡិចត្រូនិច';
+
+  @override
+  String get lessonCategoryAll => 'ទាំងអស់';
+
+  @override
+  String get lessonCategoryProduct => 'ស្គាល់ផលិតផល';
+
+  @override
+  String get lessonCategoryPayOption => 'ជម្រើសបង់ប្រាក់';
+
+  @override
+  String get lessonCategoryProjectInsight => 'ព័ត៌មានគម្រោង';
+
+  @override
+  String get lessonCategoryFaq => 'សំណួរដែលសួរញឹកញាប់';
+
+  @override
+  String get lessonSearchHint => 'ស្វែងរកមេរៀន';
+
+  @override
+  String get noLessons => 'មិនទាន់មានមេរៀនទេ។';
+
+  @override
+  String get lessonLoadFailed => 'មិនអាចទាញយកមេរៀនបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get lessonMarkDone => 'សម្គាល់ថារៀនចប់';
+
+  @override
+  String get lessonDone => 'រៀនចប់ហើយ';
+
+  @override
+  String get lessonLivePayOptions => 'ជម្រើសបង់ប្រាក់បច្ចុប្បន្ន';
+
+  @override
+  String get lessonWatchVideo => 'មើលវីដេអូ';
+
+  @override
   String get unitCode => 'លេខកូដយូនីត';
 
   @override

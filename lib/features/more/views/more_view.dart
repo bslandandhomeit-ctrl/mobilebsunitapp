@@ -1,3 +1,4 @@
+import '../../learning/views/learning_view.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -103,6 +104,11 @@ class MoreView extends StatelessWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
+                _MenuTile(
+                  leading: const Icon(Icons.school_outlined),
+                  title: Text(l10n.eLearningTitle),
+                  onTap: () => Get.to(() => const LearningView()),
+                ),
                 _MenuTile(
                   leading: const Icon(Icons.document_scanner_outlined),
                   title: Text(l10n.documentScanner),

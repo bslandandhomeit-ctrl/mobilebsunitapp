@@ -1172,6 +1172,84 @@ abstract class AppLocalizations {
   /// **'Cannot share this unit. Try again.'**
   String get shareUnitFailed;
 
+  /// No description provided for @eLearningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Learning'**
+  String get eLearningTitle;
+
+  /// No description provided for @lessonCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get lessonCategoryAll;
+
+  /// No description provided for @lessonCategoryProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Learning'**
+  String get lessonCategoryProduct;
+
+  /// No description provided for @lessonCategoryPayOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Option'**
+  String get lessonCategoryPayOption;
+
+  /// No description provided for @lessonCategoryProjectInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Insight'**
+  String get lessonCategoryProjectInsight;
+
+  /// No description provided for @lessonCategoryFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get lessonCategoryFaq;
+
+  /// No description provided for @lessonSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search lessons'**
+  String get lessonSearchHint;
+
+  /// No description provided for @noLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons yet.'**
+  String get noLessons;
+
+  /// No description provided for @lessonLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot load lessons. Try again.'**
+  String get lessonLoadFailed;
+
+  /// No description provided for @lessonMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get lessonMarkDone;
+
+  /// No description provided for @lessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get lessonDone;
+
+  /// No description provided for @lessonLivePayOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment options now'**
+  String get lessonLivePayOptions;
+
+  /// No description provided for @lessonWatchVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video'**
+  String get lessonWatchVideo;
+
   /// No description provided for @unitCode.
   ///
   /// In en, this message translates to:

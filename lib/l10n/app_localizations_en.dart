@@ -594,6 +594,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareUnitFailed => 'Cannot share this unit. Try again.';
 
   @override
+  String get eLearningTitle => 'E-Learning';
+
+  @override
+  String get lessonCategoryAll => 'All';
+
+  @override
+  String get lessonCategoryProduct => 'Product Learning';
+
+  @override
+  String get lessonCategoryPayOption => 'Pay Option';
+
+  @override
+  String get lessonCategoryProjectInsight => 'Project Insight';
+
+  @override
+  String get lessonCategoryFaq => 'FAQ';
+
+  @override
+  String get lessonSearchHint => 'Search lessons';
+
+  @override
+  String get noLessons => 'No lessons yet.';
+
+  @override
+  String get lessonLoadFailed => 'Cannot load lessons. Try again.';
+
+  @override
+  String get lessonMarkDone => 'Mark as done';
+
+  @override
+  String get lessonDone => 'Done';
+
+  @override
+  String get lessonLivePayOptions => 'Payment options now';
+
+  @override
+  String get lessonWatchVideo => 'Watch video';
+
+  @override
   String get unitCode => 'Unit Code';
 
   @override
