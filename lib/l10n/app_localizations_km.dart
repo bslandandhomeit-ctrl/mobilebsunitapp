@@ -632,6 +632,103 @@ class AppLocalizationsKm extends AppLocalizations {
   String get lessonWatchVideo => 'មើលវីដេអូ';
 
   @override
+  String get learnYourLearning => 'ការសិក្សារបស់អ្នក';
+
+  @override
+  String get learnLessonsDone => 'មេរៀនបានរៀន';
+
+  @override
+  String get learnStreakDays => 'ថ្ងៃជាប់គ្នា';
+
+  @override
+  String get learnPoints => 'ពិន្ទុ';
+
+  @override
+  String get learnBadgesTitle => 'ផ្លាកសម្គាល់';
+
+  @override
+  String get learnAreasTitle => 'រៀនតាមផ្នែក';
+
+  @override
+  String get learnAllLessons => 'មេរៀនទាំងអស់';
+
+  @override
+  String get badgeFirstLesson => 'មេរៀនដំបូង';
+
+  @override
+  String get badgeFiveLessons => '៥ មេរៀន';
+
+  @override
+  String get badgeTwentyLessons => '២០ មេរៀន';
+
+  @override
+  String get badgeQuizAce => 'ឆ្នើមតេស្ត';
+
+  @override
+  String get badgeStreak3 => '៣ ថ្ងៃជាប់គ្នា';
+
+  @override
+  String get badgeStreak7 => '៧ ថ្ងៃជាប់គ្នា';
+
+  @override
+  String get badgePayMaster => 'ជំនាញជម្រើសបង់ប្រាក់';
+
+  @override
+  String get learnNext => 'បន្ទាប់';
+
+  @override
+  String get learnBack => 'ត្រឡប់';
+
+  @override
+  String get learnStartQuiz => 'ចាប់ផ្តើមតេស្ត';
+
+  @override
+  String get learnFinishLesson => 'បញ្ចប់មេរៀន';
+
+  @override
+  String get learnLessonComplete => 'បានចប់មេរៀន!';
+
+  @override
+  String get learnLessonCompleteHint => 'ធ្វើតេស្តខ្លីៗដើម្បីចងចាំឱ្យបានល្អ។';
+
+  @override
+  String get learnQuizTitle => 'តេស្ត';
+
+  @override
+  String get learnSubmit => 'ដាក់ស្នើ';
+
+  @override
+  String get learnQuizPassed => 'ល្អណាស់!';
+
+  @override
+  String get learnQuizFailed =>
+      'ជិតត្រូវហើយ! សូមអានមេរៀនម្តងទៀត រួចសាកល្បងម្តងទៀត។';
+
+  @override
+  String get learnScoreLabel => 'ពិន្ទុរបស់អ្នក';
+
+  @override
+  String get learnTryAgain => 'សាកល្បងម្តងទៀត';
+
+  @override
+  String get learnBackToLessons => 'ត្រឡប់ទៅមេរៀន';
+
+  @override
+  String get learnNewBadge => 'ផ្លាកថ្មី!';
+
+  @override
+  String get learnCorrect => 'ត្រឹមត្រូវ';
+
+  @override
+  String get learnWrong => 'មិនទាន់ត្រូវ';
+
+  @override
+  String get learnSwipeHint => 'អូស ឬចុចបន្ទាប់';
+
+  @override
+  String get learnPointsEarned => 'ពិន្ទុ';
+
+  @override
   String get unitCode => 'លេខកូដយូនីត';
 
   @override

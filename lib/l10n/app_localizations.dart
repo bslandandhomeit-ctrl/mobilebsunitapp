@@ -1250,6 +1250,198 @@ abstract class AppLocalizations {
   /// **'Watch video'**
   String get lessonWatchVideo;
 
+  /// No description provided for @learnYourLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your learning'**
+  String get learnYourLearning;
+
+  /// No description provided for @learnLessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'lessons done'**
+  String get learnLessonsDone;
+
+  /// No description provided for @learnStreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get learnStreakDays;
+
+  /// No description provided for @learnPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get learnPoints;
+
+  /// No description provided for @learnBadgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Badges'**
+  String get learnBadgesTitle;
+
+  /// No description provided for @learnAreasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn by area'**
+  String get learnAreasTitle;
+
+  /// No description provided for @learnAllLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'All lessons'**
+  String get learnAllLessons;
+
+  /// No description provided for @badgeFirstLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'First lesson'**
+  String get badgeFirstLesson;
+
+  /// No description provided for @badgeFiveLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'5 lessons'**
+  String get badgeFiveLessons;
+
+  /// No description provided for @badgeTwentyLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'20 lessons'**
+  String get badgeTwentyLessons;
+
+  /// No description provided for @badgeQuizAce.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz ace'**
+  String get badgeQuizAce;
+
+  /// No description provided for @badgeStreak3.
+  ///
+  /// In en, this message translates to:
+  /// **'3-day streak'**
+  String get badgeStreak3;
+
+  /// No description provided for @badgeStreak7.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day streak'**
+  String get badgeStreak7;
+
+  /// No description provided for @badgePayMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Option master'**
+  String get badgePayMaster;
+
+  /// No description provided for @learnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get learnNext;
+
+  /// No description provided for @learnBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get learnBack;
+
+  /// No description provided for @learnStartQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Start quiz'**
+  String get learnStartQuiz;
+
+  /// No description provided for @learnFinishLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish lesson'**
+  String get learnFinishLesson;
+
+  /// No description provided for @learnLessonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson complete!'**
+  String get learnLessonComplete;
+
+  /// No description provided for @learnLessonCompleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a short quiz to lock it in.'**
+  String get learnLessonCompleteHint;
+
+  /// No description provided for @learnQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get learnQuizTitle;
+
+  /// No description provided for @learnSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get learnSubmit;
+
+  /// No description provided for @learnQuizPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get learnQuizPassed;
+
+  /// No description provided for @learnQuizFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Read the lesson again and try once more.'**
+  String get learnQuizFailed;
+
+  /// No description provided for @learnScoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score'**
+  String get learnScoreLabel;
+
+  /// No description provided for @learnTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get learnTryAgain;
+
+  /// No description provided for @learnBackToLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to lessons'**
+  String get learnBackToLessons;
+
+  /// No description provided for @learnNewBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge!'**
+  String get learnNewBadge;
+
+  /// No description provided for @learnCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get learnCorrect;
+
+  /// No description provided for @learnWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get learnWrong;
+
+  /// No description provided for @learnSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe or tap Next'**
+  String get learnSwipeHint;
+
+  /// No description provided for @learnPointsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get learnPointsEarned;
+
   /// No description provided for @unitCode.
   ///
   /// In en, this message translates to:

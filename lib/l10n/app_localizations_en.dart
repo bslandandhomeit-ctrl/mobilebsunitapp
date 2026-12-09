@@ -633,6 +633,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonWatchVideo => 'Watch video';
 
   @override
+  String get learnYourLearning => 'Your learning';
+
+  @override
+  String get learnLessonsDone => 'lessons done';
+
+  @override
+  String get learnStreakDays => 'day streak';
+
+  @override
+  String get learnPoints => 'points';
+
+  @override
+  String get learnBadgesTitle => 'Badges';
+
+  @override
+  String get learnAreasTitle => 'Learn by area';
+
+  @override
+  String get learnAllLessons => 'All lessons';
+
+  @override
+  String get badgeFirstLesson => 'First lesson';
+
+  @override
+  String get badgeFiveLessons => '5 lessons';
+
+  @override
+  String get badgeTwentyLessons => '20 lessons';
+
+  @override
+  String get badgeQuizAce => 'Quiz ace';
+
+  @override
+  String get badgeStreak3 => '3-day streak';
+
+  @override
+  String get badgeStreak7 => '7-day streak';
+
+  @override
+  String get badgePayMaster => 'Pay Option master';
+
+  @override
+  String get learnNext => 'Next';
+
+  @override
+  String get learnBack => 'Back';
+
+  @override
+  String get learnStartQuiz => 'Start quiz';
+
+  @override
+  String get learnFinishLesson => 'Finish lesson';
+
+  @override
+  String get learnLessonComplete => 'Lesson complete!';
+
+  @override
+  String get learnLessonCompleteHint => 'Take a short quiz to lock it in.';
+
+  @override
+  String get learnQuizTitle => 'Quiz';
+
+  @override
+  String get learnSubmit => 'Submit';
+
+  @override
+  String get learnQuizPassed => 'Well done!';
+
+  @override
+  String get learnQuizFailed =>
+      'Almost! Read the lesson again and try once more.';
+
+  @override
+  String get learnScoreLabel => 'Your score';
+
+  @override
+  String get learnTryAgain => 'Try again';
+
+  @override
+  String get learnBackToLessons => 'Back to lessons';
+
+  @override
+  String get learnNewBadge => 'New badge!';
+
+  @override
+  String get learnCorrect => 'Correct';
+
+  @override
+  String get learnWrong => 'Not quite';
+
+  @override
+  String get learnSwipeHint => 'Swipe or tap Next';
+
+  @override
+  String get learnPointsEarned => 'Points';
+
+  @override
   String get unitCode => 'Unit Code';
 
   @override
