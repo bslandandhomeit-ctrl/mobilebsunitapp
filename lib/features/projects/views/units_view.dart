@@ -10,7 +10,7 @@ import '../../home/controllers/home_controller.dart';
 import '../../home/views/banner_carousel.dart';
 import '../data/projects_repository.dart';
 import '../models/unit.dart';
-import 'floor_plan_view.dart';
+import 'master_plan_view.dart';
 import 'unit_detail_view.dart';
 
 class UnitsView extends StatefulWidget {
@@ -237,8 +237,8 @@ class _UnitsViewState extends State<UnitsView> {
                     ),
                     TextButton(
                       onPressed: () =>
-                          Get.to(() => FloorPlanView(project: project)),
-                      child: Text(l.floorPlanLabel),
+                          Get.to(() => MasterPlanView(project: project)),
+                      child: Text(l.masterPlanLabel),
                     ),
                   ],
                 ),

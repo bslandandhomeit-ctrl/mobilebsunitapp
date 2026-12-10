@@ -9,12 +9,9 @@ class UnitInformationCard extends StatelessWidget {
     super.key,
     required this.unit,
     this.showFeatures = false,
-    this.showPrice = true,
   });
   final Unit unit;
   final bool showFeatures;
-  // false where the price is already shown above (UnitPriceCard on the unit detail)
-  final bool showPrice;
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -33,8 +30,7 @@ class UnitInformationCard extends StatelessWidget {
       (l.unitCode, unit.code),
       (l.project, unit.projectName ?? 'N/A'),
       (l.unitType, unit.unitTypeName ?? 'N/A'),
-      if (showPrice)
-        (l.unitPriceLabel, unit.price == null ? 'N/A' : formatUsd(unit.price!)),
+      (l.unitPriceLabel, unit.price == null ? 'N/A' : formatUsd(unit.price!)),
       if (showFeatures) ...[
         (
           l.houseSizeLabel,
@@ -49,7 +45,7 @@ class UnitInformationCard extends StatelessWidget {
         (l.swimmingPoolsLabel, count(unit.swimmingPools)),
       ],
     ];
-    final basicCount = showPrice ? 4 : 3;
+    const basicCount = 4;
     return AppPanel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

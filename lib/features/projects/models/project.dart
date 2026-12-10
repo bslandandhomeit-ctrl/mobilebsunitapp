@@ -9,6 +9,7 @@ class Project {
     this.shortCode,
     this.logoUrl,
     this.featureImageUrl,
+    this.masterPlanUrl,
     this.unitTypes = const [],
   });
 
@@ -19,6 +20,7 @@ class Project {
     shortCode: json['short_code']?.toString(),
     logoUrl: json['logo_url']?.toString(),
     featureImageUrl: json['feature_image_url']?.toString(),
+    masterPlanUrl: json['master_plan_url']?.toString(),
     unitTypes: (json['unit_types'] as List?)
             ?.whereType<Map<String, dynamic>>()
             .map(UnitType.fromJson)
@@ -32,6 +34,7 @@ class Project {
   final String? shortCode;
   final String? logoUrl;
   final String? featureImageUrl;
+  final String? masterPlanUrl;
   final List<UnitType> unitTypes;
 
   /// English name when available, falling back to the (Khmer) [name].

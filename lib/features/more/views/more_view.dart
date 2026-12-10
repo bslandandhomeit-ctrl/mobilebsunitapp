@@ -15,6 +15,7 @@ import '../../post/views/post_view.dart';
 import 'about_view.dart';
 import 'document_scanner_view.dart';
 import 'loan_calculator_view.dart';
+import 'sample_contracts_view.dart';
 import 'support_center_view.dart';
 import '../../../core/widgets/app_ui.dart';
 import '../../../l10n/app_localizations.dart';
@@ -109,6 +110,12 @@ class MoreView extends StatelessWidget {
                   title: Text(l10n.eLearningTitle),
                   onTap: () => Get.to(() => const LearningView()),
                 ),
+                if (auth.currentUser.value?.canAccessStaffFeatures ?? false)
+                  _MenuTile(
+                    leading: const Icon(Icons.description_outlined),
+                    title: Text(l10n.sampleContracts),
+                    onTap: () => Get.to(() => const SampleContractsView()),
+                  ),
                 _MenuTile(
                   leading: const Icon(Icons.document_scanner_outlined),
                   title: Text(l10n.documentScanner),

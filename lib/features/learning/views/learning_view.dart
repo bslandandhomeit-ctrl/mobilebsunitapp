@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../data/lesson_repository.dart';
 import '../models/learning_summary.dart';
 import '../models/lesson.dart';
+import 'book_views.dart';
 import 'learning_widgets.dart';
 import 'lesson_detail_view.dart';
 
@@ -88,6 +89,17 @@ class _LearningViewState extends State<LearningView> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
                 children: [
                   if (_summary != null) _SummaryCard(summary: _summary!),
+                  const SizedBox(height: 12),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: ListTile(
+                      leading: const Icon(Icons.menu_book_rounded, size: 34),
+                      title: const Text('សៀវភៅគម្រោង'),
+                      subtitle: const Text('Project Books · អាន និងស្តាប់'),
+                      trailing: const Icon(Icons.headphones_rounded),
+                      onTap: () => Get.to(() => const ProjectBooksView()),
+                    ),
+                  ),
                   if (_summary != null) ...[
                     const SizedBox(height: 18),
                     Text(

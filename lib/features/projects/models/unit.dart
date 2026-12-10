@@ -6,6 +6,7 @@ class Unit {
     this.price,
     this.availabilityStatus,
     this.projectName,
+    this.projectNameKm,
     this.unitTypeName,
     this.previewUrl,
     this.buildingArea,
@@ -53,6 +54,7 @@ class Unit {
       price: number(json['price']),
       availabilityStatus: json['availability_status']?.toString(),
       projectName: name(project),
+      projectNameKm: project['name']?.toString(),
       unitTypeName: name(type),
       previewUrl: (json['feature_image_url'] ?? type['feature_image_url'])
           ?.toString(),
@@ -80,6 +82,8 @@ class Unit {
     );
   }
   final String? floor;
+  // The project's Khmer name, shown when the app is in Khmer.
+  final String? projectNameKm;
   final int id;
   final String code;
   final int? unitTypeId;

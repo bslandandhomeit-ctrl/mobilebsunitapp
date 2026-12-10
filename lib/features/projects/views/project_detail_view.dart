@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../controllers/project_detail_controller.dart';
 import '../models/unit.dart';
 import 'floor_plan_view.dart';
+import 'master_plan_view.dart';
 import 'unit_detail_view.dart';
 import 'unit_type_detail_view.dart';
 
@@ -20,6 +21,12 @@ class ProjectDetailView extends GetView<ProjectDetailController> {
       appBar: AppBar(
         title: Text(controller.project.displayName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.map_outlined),
+            tooltip: l10n.masterPlanLabel,
+            onPressed: () =>
+                Get.to(() => MasterPlanView(project: controller.project)),
+          ),
           IconButton(
             icon: const Icon(Icons.grid_view_outlined),
             tooltip: l10n.unitsByStatus,

@@ -9,6 +9,13 @@ import '../../../l10n/app_localizations.dart';
 /// original Android app's `Loan.java` exactly (verified 2026-09-11):
 /// monthlyRate = annualInterestRate / 1200;
 /// monthlyPayment = loanAmount * monthlyRate / (1 - (1 + monthlyRate)^-months)
+double monthlyLoanPayment(double amount, double annualRate, int months) {
+  final monthlyRate = annualRate / 1200;
+  return monthlyRate == 0
+      ? amount / months
+      : amount * monthlyRate / (1 - math.pow(1 / (1 + monthlyRate), months));
+}
+
 class LoanCalculatorView extends StatefulWidget {
   const LoanCalculatorView({super.key});
 
@@ -39,10 +46,11 @@ class _LoanCalculatorViewState extends State<LoanCalculatorView> {
       return;
     }
 
-    final monthlyRate = annualInterestRate / 1200;
-    final monthlyPayment = monthlyRate == 0
-        ? amount / months
-        : amount * monthlyRate / (1 - math.pow(1 / (1 + monthlyRate), months));
+    final monthlyPayment = monthlyLoanPayment(
+      amount,
+      annualInterestRate,
+      months,
+    );
     final totalPayment = monthlyPayment * months;
 
     setState(() {

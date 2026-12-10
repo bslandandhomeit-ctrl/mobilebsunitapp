@@ -437,5 +437,16 @@
   "deleteAccountDetails": "Customer accounts: your name, phone number, e-mail and photo are removed.\n\nStaff and sale agent accounts: the login is switched off and your e-mail, photo and signature are removed. Your name and phone number stay in the company's deposit, contract and commission records, which the company must keep.",
   "deleteAccountConfirm": "I understand this cannot be undone",
   "deleteAccountButton": "Delete my account",
-  "deleteAccountDone": "Your account has been deleted."
+  "deleteAccountDone": "Your account has been deleted.",
+  "masterPlanLabel": "Master Plan",
+  "noMasterPlan": "No master plan for this project yet.",
+  "sampleContracts": "Sample Contracts",
+  "saveFloorPlan": "Save floor plan",
+  "searchProjectHint": "Search project or house type…",
+  "contractCount": "{count, plural, =1{1 contract} other{{count} contracts}}",
+  "@contractCount": { "placeholders": { "count": { "type": "int" } } },
+  "noContractsFound": "No contracts found.",
+  "loanButtonLabel": "Loan",
+  "priceAfterDiscount": "Price after discount ($)",
+  "loanInputError": "Check the numbers: months must be above 0 and the down payment below the price."
 }

@@ -9,6 +9,7 @@ class UnitType {
     this.category,
     this.featureImageUrl,
     this.promotionAmount,
+    this.contractUrl,
   });
 
   factory UnitType.fromJson(Map<String, dynamic> json) => UnitType(
@@ -19,6 +20,7 @@ class UnitType {
     category: json['category']?.toString(),
     featureImageUrl: json['feature_image_url']?.toString(),
     promotionAmount: _promotionAmount(json['active_discount_promotions']),
+    contractUrl: json['contract_template_url']?.toString(),
   );
 
   // The running discount promotion (embed unitTypes.activeDiscountPromotions), as the
@@ -40,6 +42,8 @@ class UnitType {
   final String? featureImageUrl;
   // Discount of the running promotion, shown as the red "-$3,000" corner ribbon.
   final double? promotionAmount;
+  // Sample contract PDF of this house type (null when it has no template).
+  final String? contractUrl;
 
   String get displayName => nameEn?.isNotEmpty == true ? nameEn! : name;
 }

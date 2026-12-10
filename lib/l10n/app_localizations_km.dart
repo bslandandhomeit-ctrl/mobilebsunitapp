@@ -1138,4 +1138,37 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'គណនីរបស់អ្នកត្រូវបានលុបរួចរាល់។';
+
+  @override
+  String get masterPlanLabel => 'ប្លង់មេ';
+
+  @override
+  String get noMasterPlan => 'គម្រោងនេះមិនទាន់មានប្លង់មេទេ';
+
+  @override
+  String get sampleContracts => 'គំរូកិច្ចសន្យា';
+
+  @override
+  String get saveFloorPlan => 'រក្សាទុកប្លង់ផ្ទះ';
+
+  @override
+  String get searchProjectHint => 'ស្វែងរកគម្រោង ឬប្រភេទផ្ទះ…';
+
+  @override
+  String contractCount(int count) {
+    return 'កិច្ចសន្យាចំនួន $count';
+  }
+
+  @override
+  String get noContractsFound => 'រកមិនឃើញកិច្ចសន្យាទេ';
+
+  @override
+  String get loanButtonLabel => 'គណនាកម្ចី';
+
+  @override
+  String get priceAfterDiscount => 'តម្លៃក្រោយបញ្ចុះ (\$)';
+
+  @override
+  String get loanInputError =>
+      'សូមពិនិត្យលេខ៖ ចំនួនខែត្រូវធំជាង 0 ហើយប្រាក់បង់ដំបូងត្រូវតិចជាងតម្លៃ';
 }

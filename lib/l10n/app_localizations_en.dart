@@ -1137,4 +1137,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'Your account has been deleted.';
+
+  @override
+  String get masterPlanLabel => 'Master Plan';
+
+  @override
+  String get noMasterPlan => 'No master plan for this project yet.';
+
+  @override
+  String get sampleContracts => 'Sample Contracts';
+
+  @override
+  String get saveFloorPlan => 'Save floor plan';
+
+  @override
+  String get searchProjectHint => 'Search project or house type…';
+
+  @override
+  String contractCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contracts',
+      one: '1 contract',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noContractsFound => 'No contracts found.';
+
+  @override
+  String get loanButtonLabel => 'Loan';
+
+  @override
+  String get priceAfterDiscount => 'Price after discount (\$)';
+
+  @override
+  String get loanInputError =>
+      'Check the numbers: months must be above 0 and the down payment below the price.';
 }

@@ -2197,6 +2197,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deleted.'**
   String get deleteAccountDone;
+
+  /// No description provided for @masterPlanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Master Plan'**
+  String get masterPlanLabel;
+
+  /// No description provided for @noMasterPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No master plan for this project yet.'**
+  String get noMasterPlan;
+
+  /// No description provided for @sampleContracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Contracts'**
+  String get sampleContracts;
+
+  /// No description provided for @saveFloorPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save floor plan'**
+  String get saveFloorPlan;
+
+  /// No description provided for @searchProjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search project or house type…'**
+  String get searchProjectHint;
+
+  /// No description provided for @contractCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contract} other{{count} contracts}}'**
+  String contractCount(int count);
+
+  /// No description provided for @noContractsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No contracts found.'**
+  String get noContractsFound;
+
+  /// No description provided for @loanButtonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get loanButtonLabel;
+
+  /// No description provided for @priceAfterDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Price after discount (\$)'**
+  String get priceAfterDiscount;
+
+  /// No description provided for @loanInputError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the numbers: months must be above 0 and the down payment below the price.'**
+  String get loanInputError;
 }
 
 class _AppLocalizationsDelegate

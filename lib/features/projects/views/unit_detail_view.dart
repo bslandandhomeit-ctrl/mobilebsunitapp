@@ -17,8 +17,8 @@ import '../../auth/controllers/auth_controller.dart';
 import '../data/unit_comment_repository.dart';
 import '../data/unit_share_repository.dart';
 import '../data/projects_repository.dart';
-import 'unit_information_card.dart';
-import 'unit_price_card.dart';
+import 'unit_info_list.dart';
+import 'unit_loan_sheet.dart';
 import '../models/unit.dart';
 import '../models/unit_comment.dart';
 
@@ -167,37 +167,51 @@ class _UnitDetailViewState extends State<UnitDetailView> {
           ),
         ],
       ),
-      bottomNavigationBar: !_staff
-          ? null
-          : SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _loadingUnit || !available
-                            ? null
-                            : () => _request(false),
-                        child: Text(l.holdButtonLabel),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _loadingUnit || !(available || held)
-                            ? null
-                            : () => _request(true),
-                        child: Text(l.depositButtonLabel),
-                      ),
-                    ),
-                  ],
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Row(
+            children: [
+              // Loan calculator sits here so the information list above
+              // still fits in one screenshot.
+              Expanded(
+                child: FilledButton.tonal(
+                  style: _barButton,
+                  onPressed: _loadingUnit || _unit.price == null
+                      ? null
+                      : () => showUnitLoanSheet(context, _unit),
+                  child: _barLabel(l.loanButtonLabel),
                 ),
               ),
-            ),
+              if (_staff) ...[
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton(
+                    style: _barButton,
+                    onPressed: _loadingUnit || !available
+                        ? null
+                        : () => _request(false),
+                    child: _barLabel(l.holdButtonLabel),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton(
+                    style: _barButton,
+                    onPressed: _loadingUnit || !(available || held)
+                        ? null
+                        : () => _request(true),
+                    child: _barLabel(l.depositButtonLabel),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           if (_loadingUnit) const LinearProgressIndicator(),
           if (_unitError != null)
@@ -220,24 +234,17 @@ class _UnitDetailViewState extends State<UnitDetailView> {
                 ],
               ),
             ),
-          UnitPriceCard(unit: _unit),
-          const SizedBox(height: 24),
-          AppSectionTitle(l.previewLabel),
           GestureDetector(
             onTap: _unit.previewUrl == null
                 ? null
                 : () => _openImage(_unit.previewUrl!),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: AppImage(url: _unit.previewUrl, height: 230),
+              borderRadius: BorderRadius.circular(14),
+              child: AppImage(url: _unit.previewUrl, height: 172),
             ),
           ),
-          const SizedBox(height: 24),
-          UnitInformationCard(
-            unit: _unit,
-            showFeatures: true,
-            showPrice: false,
-          ),
+          const SizedBox(height: 8),
+          UnitInfoList(unit: _unit),
           const SizedBox(height: 24),
           _gallery(l.exteriorLabel, _unit.exteriorUrls),
           _gallery(l.interiorLabel, _unit.interiorUrls),
@@ -329,6 +336,14 @@ class _UnitDetailViewState extends State<UnitDetailView> {
     );
   }
 
+  static const _barButton = ButtonStyle(
+    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
+  );
+
+  // Long (Khmer) words shrink to stay on one line.
+  Widget _barLabel(String text) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+
   Widget _gallery(String title, List<String> images) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -341,7 +356,7 @@ class _UnitDetailViewState extends State<UnitDetailView> {
           ),
         )
       else
-        for (final url in images)
+        for (final url in images) ...[
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: GestureDetector(
@@ -358,6 +373,17 @@ class _UnitDetailViewState extends State<UnitDetailView> {
               ),
             ),
           ),
+          // A visible button, so staff need not open the picture to save it.
+          if (title == AppLocalizations.of(context)!.floorPlanLabel)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: FilledButton.tonalIcon(
+                onPressed: () => _saveImage(url),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(AppLocalizations.of(context)!.saveFloorPlan),
+              ),
+            ),
+        ],
       const SizedBox(height: 24),
     ],
   );
