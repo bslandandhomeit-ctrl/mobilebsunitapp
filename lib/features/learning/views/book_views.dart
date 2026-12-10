@@ -3,6 +3,10 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../data/book_audio.dart';
+
 import 'package:get/get.dart';
 
 import '../../../core/constants/api_constants.dart';
@@ -158,6 +162,20 @@ class BookReaderView extends StatefulWidget {
 
 class _BookReaderViewState extends State<BookReaderView> {
   final _tts = FlutterTts();
+  final _audio = BookAudio();
+  bool _voiceReady = false;
+
+  /// Sounds sent to the server while this book is open, by page id.
+  final _made = <int, String>{};
+
+  /// How many sounds are made so far; null when not making any.
+  int? _making;
+
+  String _audioUrl(BookPage page) => _made[page.id] ?? page.audioUrl;
+
+  List<BookPage> get _silentPages => widget.book.pages
+      .where((p) => p.spoken.isNotEmpty && _audioUrl(p).isEmpty)
+      .toList();
   final _pages = PageController();
   int _page = 0;
   bool _playing = false;
@@ -188,16 +206,29 @@ class _BookReaderViewState extends State<BookReaderView> {
     final run = ++_run;
     setState(() => _playing = true);
     try {
-      if (!await _prepareVoice()) {
-        _noVoice();
-        return;
-      }
       while (mounted && run == _run) {
-        final words = widget.book.pages[_page].spoken;
-        if (words.isEmpty) {
+        final page = widget.book.pages[_page];
+        final words = page.spoken;
+        var played = false;
+        final sound = _audioUrl(page);
+        if (sound.isNotEmpty) {
+          played = await _audio.play(
+            ApiConstants.imageUrl(sound),
+            stillWanted: () => mounted && run == _run,
+          );
+          if (!mounted || run != _run) return;
+        }
+        if (!played && words.isEmpty) {
           // A picture-only page: leave time to look at it.
           await Future<void>.delayed(const Duration(seconds: 3));
-        } else {
+        } else if (!played) {
+          // No sound file: the phone's own Khmer voice, if it has one.
+          _voiceReady = _voiceReady || await _prepareVoice();
+          if (!_voiceReady) {
+            _noVoice();
+            return;
+          }
+          if (!mounted || run != _run) return;
           await _tts.speak(words);
         }
         if (!mounted || run != _run) return;
@@ -219,9 +250,11 @@ class _BookReaderViewState extends State<BookReaderView> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('ទូរស័ព្ទនេះមិនទាន់មានសំឡេងខ្មែរ'),
-        content: const Text(
-          'សូមដំឡើងកម្មវិធី "Speech Services by Google" ពី Play Store '
-          'រួចទាញយកសំឡេងភាសាខ្មែរ។',
+        content: Text(
+          Platform.isAndroid
+              ? 'សូមដំឡើងកម្មវិធី "Speech Services by Google" ពី Play Store '
+                    'រួចទាញយកសំឡេងភាសាខ្មែរ។'
+              : 'ទំព័រនេះមិនទាន់មានឯកសារសំឡេងទេ។',
         ),
         actions: [
           TextButton(
@@ -236,7 +269,53 @@ class _BookReaderViewState extends State<BookReaderView> {
   Future<void> _stop() async {
     _run++;
     setState(() => _playing = false);
+    await _silence();
+  }
+
+  Future<void> _silence() async {
+    await _audio.stop();
     await _tts.stop();
+  }
+
+  /// Staff button, Android only: this phone's Khmer voice makes the missing
+  /// sounds and sends them, so iPhones can play them too.
+  Future<void> _makeSound() async {
+    final pages = _silentPages;
+    await _stop();
+    setState(() => _making = 0);
+    var sent = 0;
+    String? problem;
+    try {
+      _voiceReady = _voiceReady || await _prepareVoice();
+      if (!_voiceReady) {
+        _noVoice();
+        return;
+      }
+      await _tts.awaitSynthCompletion(true);
+      final folder = await getTemporaryDirectory();
+      for (final page in pages) {
+        if (!mounted) return;
+        final path = '${folder.path}/make_sound_${page.id}.wav';
+        await _tts.synthesizeToFile(page.spoken, path, true);
+        _made[page.id] = await BookRepository().uploadAudio(
+          bookId: widget.book.id,
+          page: page,
+          path: path,
+        );
+        await File(path).delete();
+        sent++;
+        if (mounted) setState(() => _making = sent);
+      }
+    } catch (_) {
+      problem = 'មានបញ្ហា សូមបើកសៀវភៅម្តងទៀត ហើយព្យាយាមម្តងទៀត';
+    } finally {
+      if (mounted) setState(() => _making = null);
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(problem ?? 'បានបង្កើតសំឡេង $sent ទំព័រ')),
+      );
+    }
   }
 
   Future<void> _goTo(int page) async {
@@ -254,7 +333,7 @@ class _BookReaderViewState extends State<BookReaderView> {
     // A swipe by hand while listening: read the new page instead.
     if (!_turning && _playing) {
       _run++;
-      await _tts.stop();
+      await _silence();
       if (mounted) _listen();
     }
   }
@@ -279,6 +358,7 @@ class _BookReaderViewState extends State<BookReaderView> {
   void dispose() {
     _run++;
     _tts.stop();
+    _audio.dispose();
     _pages.dispose();
     super.dispose();
   }
@@ -300,6 +380,23 @@ class _BookReaderViewState extends State<BookReaderView> {
               const SizedBox(height: 6),
               Text('ទំព័រ ${_page + 1} / $total'),
               const SizedBox(height: 8),
+              if (widget.book.canMakeSound &&
+                  Platform.isAndroid &&
+                  (_making != null || _silentPages.isNotEmpty)) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _making == null ? _makeSound : null,
+                    icon: const Icon(Icons.record_voice_over_rounded),
+                    label: Text(
+                      _making == null
+                          ? 'បង្កើតសំឡេង (${_silentPages.length} ទំព័រ)'
+                          : 'កំពុងបង្កើតសំឡេង... $_making',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
               Row(
                 children: [
                   IconButton.outlined(
@@ -314,7 +411,9 @@ class _BookReaderViewState extends State<BookReaderView> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton.icon(
-                      onPressed: _playing
+                      onPressed: _making != null
+                          ? null
+                          : _playing
                           ? _stop
                           : widget.book.pages.any((p) => p.spoken.isNotEmpty)
                           ? _listen
